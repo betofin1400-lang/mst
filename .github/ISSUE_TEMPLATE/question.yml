@@ -1,0 +1,51 @@
+name: Usage question
+description: Ask how to do something with MST.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read README.md, SUPPORT.md and DEVELOPMENT.md first. If the answer is
+        there, an issue is still useful: it tells us the documentation is not
+        clear enough.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The workflow, not only the command you tried.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Commands, flags and the result you got.
+    validations:
+      required: true
+  - type: input
+    id: compositor
+    attributes:
+      label: Compositor and version
+      placeholder: "Umbriel 0.1.0, Niri 25.05..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MST version or commit
+      placeholder: "mst-cli 0.1.0 / <commit>"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      render: shell
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the documentation and existing issues.
+          required: true
+        - label: This is not a security vulnerability (those follow SECURITY.md).
+          required: true

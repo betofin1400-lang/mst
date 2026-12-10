@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Permisos mínimos: el workflow solo lee el repositorio.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: fmt + clippy + test + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: System dependencies (Wayland)
+        # grim-rs y smithay-client-toolkit contra libwayland; egui/eframe
+        # necesita xkbcommon y GL. No hay compositor en el runner.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libegl1-mesa-dev \
+            libgl1-mesa-dev
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        # Sin -D warnings por la deuda de lints existente. Cuando se salde,
+        # añadir `-- -D warnings`.
+        run: cargo clippy --all-targets
+
+      - name: Tests
+        # Solo pruebas unitarias de lógica pura (recorte, geometría, parser).
+        # La captura, la selección y el editor necesitan un compositor Wayland
+        # real: no se ejecutan aquí y un verde no implica compatibilidad.
+        run: cargo test --all
+
+      - name: Build
+        run: cargo build --all --release

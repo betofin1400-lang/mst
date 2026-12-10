@@ -1,0 +1,100 @@
+name: Bug report
+description: Something in MST does not work as documented.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please search existing issues first, and do not
+        paste credentials, tokens or personal screenshots. Security issues go
+        through the private channel in SECURITY.md, never a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: MST version or commit
+      description: Output of `mst --version`, or the commit you built.
+      placeholder: "mst-cli 0.1.0 / <commit>"
+    validations:
+      required: true
+  - type: dropdown
+    id: compositor
+    attributes:
+      label: Compositor
+      options:
+        - Umbriel
+        - Mango
+        - Niri
+        - Hyprland
+        - Sway
+        - Other (describe below)
+    validations:
+      required: true
+  - type: input
+    id: compositor-version
+    attributes:
+      label: Compositor and distribution versions
+      description: For example, Umbriel 0.1.0 on CachyOS, or Niri 25.05 on Fedora 42.
+      placeholder: "Umbriel 0.1.0, CachyOS"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Capture mode
+      options:
+        - Region (`mst -r`)
+        - Window bounds (`mst -w`)
+        - Window with `--auto`
+        - Full desktop (`mst -f`)
+        - List outputs (`mst --list-outputs`)
+        - Build or install
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact command and what you did with the pointer or keyboard.
+      placeholder: |
+        1. Run `mst -r`
+        2. Drag from ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant `stderr` output
+      description: MST prints messages prefixed with `[MST]` or `[mst-core]`. Paste only the relevant lines.
+      render: shell
+  - type: input
+    id: outputs
+    attributes:
+      label: Output layout
+      description: Paste `mst --list-outputs` if the bug involves monitors, scale or rotation.
+      placeholder: "DP-1: 3840x2160+0+0 scale=1"
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability (those follow SECURITY.md).
+          required: true
+        - label: I removed personal data, credentials and client names from logs and screenshots.
+          required: true

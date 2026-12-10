@@ -1,0 +1,33 @@
+name: Documentation
+description: Report an error, an obsolete claim or a missing page.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: File and section, or the URL once the repository is public.
+      placeholder: "README.md → Compatibility"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Suggested change
+      description: The corrected wording or the content that should be added.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the claim against the current code or a real session.
+          required: true
+        - label: This is not a security vulnerability (those follow SECURITY.md).
+          required: true

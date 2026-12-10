@@ -1,0 +1,75 @@
+name: Compositor compatibility
+description: Report how MST behaves on a specific Wayland compositor.
+title: "[Compositor]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MST has dedicated detection paths for Umbriel, Mango, Niri, Hyprland and
+        Sway. Reports from real sessions are the only integration evidence:
+        there are no automated compositor tests. Please test with the latest
+        `main` and report what actually worked.
+  - type: input
+    id: compositor
+    attributes:
+      label: Compositor and version
+      placeholder: "Niri 25.05, Umbriel 0.1.0, Hyprland 0.49..."
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and session
+      description: Native Wayland or nested (which host compositor), and the distro version.
+      placeholder: "CachyOS, native Wayland"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: MST version or commit
+      placeholder: "mst-cli 0.1.0 / <commit>"
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Output layout
+      description: Paste `mst --list-outputs`, including scale and rotation.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works
+      options:
+        - label: "`mst --list-outputs` reports every output with the right geometry."
+        - label: "`mst -r` shows the frozen overlay and crops the selected region."
+        - label: "`mst -w` selects window bounds."
+        - label: "`mst -w --auto` detects the focused window without `--output`."
+        - label: "`mst -f` captures every monitor in one image."
+        - label: "`mst -c` leaves the image on the Wayland clipboard after exit."
+        - label: The editor opens on the expected monitor.
+  - type: textarea
+    id: fails
+    attributes:
+      label: What fails
+      description: Exact command, expected result, actual result. If focus detection fails, paste the compositor IPC output.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant `stderr` output
+      render: shell
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I tested on a real session, not only by reading the code.
+          required: true
+        - label: I removed personal data, credentials and client names from logs and screenshots.
+          required: true

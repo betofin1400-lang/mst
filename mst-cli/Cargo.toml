@@ -1,0 +1,21 @@
+[package]
+name = "mst-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Command-line interface and orchestration for MST"
+
+[[bin]]
+name = "mst"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true, features = ["derive"] }
+mst-core = { path = "../mst-core" }
+mst-editor = { path = "../mst-editor" }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+wl-clipboard-rs = { workspace = true }
+fd-lock = "4.0.0"
+

@@ -1,0 +1,18 @@
+[package]
+name = "mst-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Wayland capture, output detection and region selection for MST"
+
+[dependencies]
+wayland-client = { workspace = true }
+smithay-client-toolkit = { workspace = true }
+image = { workspace = true }
+chrono = { workspace = true }
+anyhow = { workspace = true }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+grim-rs = "0.2"
+wl-clipboard-rs = { workspace = true }
+serde_json = "1"

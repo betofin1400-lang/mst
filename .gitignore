@@ -1,0 +1,22 @@
+/target
+
+# Artefactos de compilación sueltos
+**/*.rlib
+**/*.rmeta
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Capturas de prueba: son contenido de pantalla, no código
+*.png
+!docs/**/*.png
+# Capturas de documentación: sí se versionan
+!assets/screenshots/*.png
+
+# Local scratch space and packaging artifacts
+.work/
+dist/

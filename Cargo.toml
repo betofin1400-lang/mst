@@ -1,0 +1,29 @@
+[workspace]
+members = ["mst-cli", "mst-core", "mst-editor"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Multiscreen Screenshot Tool for Wayland"
+
+[workspace.dependencies]
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Core (Wayland + imagen)
+wayland-client = "0.31"
+smithay-client-toolkit = "0.20"
+image = { version = "0.25", features = ["png"] }
+chrono = { version = "0.4" }
+
+# Editor (consistente con omniclip)
+egui = "0.33.3"
+egui-wgpu = "0.33.3"
+wayapp = "0.2.2"
+
+# Utilidades
+anyhow = "1"
+wl-clipboard-rs = "0.9"

@@ -1,0 +1,17 @@
+[package]
+name = "mst-editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Annotation editor for MST screenshots"
+
+[dependencies]
+egui = { workspace = true }
+egui-wgpu = { workspace = true }
+eframe = "0.33.3"
+wayapp = { workspace = true }
+image = { workspace = true }
+anyhow = { workspace = true }
+tiny-skia = "0.11.4"
+ab_glyph = "0.2.32"
